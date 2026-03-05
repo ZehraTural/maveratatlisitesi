@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mavera - Lezzetli Tatlılar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="img/cupcake.png" type="image/x-icon"/>
+</head>
+<body background="img/BACKdround.png">
+<div class="sabit-sepet" onclick="sepetiGoster()">
+    <span id="sepetAdetRozet">0</span>
+    🛒
+</div>
+<header>
+    <h1>Lezzetli Tatlılar</h1>
+    <nav>
+        <ul>
+            <li><a href="#tum-tatlilar">Tatlılar</a></li>
+           <li class="dropdown">
+                <a href="javascript:void(0)" class="dropbtn">Menüler</a>
+                <div class="dropdown-content">
+                    <a href="javascript:void(0)" onclick="acSutlu()">Sütlü Tatlılar</a>
+                    <a href="javascript:void(0)" onclick="acSerbetli()">Şerbetli Tatlılar</a>
+                    <a href="javascript:void(0)" onclick="acKekPasta()">Kek&Pasta</a>
+                    <a href="javascript:void(0)" onclick="acHamurIsi()">Hamur İşi</a>
+                    <a href="javascript:void(0)" onclick="acKremaliDolgulu()">Kremalı&Dolgulu Tatlılar</a>
+                    <a href="javascript:void(0)" onclick="acTartKurabiye()">Tart&Kurabiye</a>
+                    <a href="javascript:void(0)" onclick="acOzelTurler()">Özel Türler</a>
+                </div>
+            </li>
+            <li><a href="javascript:void(0)" onclick="acHakkimizda()">Hakkımızda</a></li>  
+            <li><a href="javascript:void(0)" onclick="acIletisim()">İletişim</a></li>   
+        </ul>
+    </nav>
+</header>
+
+<div class="search-container">
+    <input type="text" id="aramaGirdisi" placeholder="Tatlı ismi yazın..." onkeyup="tatliAra()"/>
+    <button type="button" onclick="tatliAra()">Ara</button>
+</div>
+
+<div class="hero">
+    <h1>Lezzetli Tatlıların Tek Adresi</h1>
+    <p>Lezzetli tatlılar size bir tık uzakta...</p>
+    <a href="javascript:void(0)" class="button" onclick="kirazYagdir()">Bas</a>
+</div>
+
+<section class="promotion">
+    <h2>İndirimli Yemekler</h2>
+    <div class="menu-items">
+        <div class="menu-item">
+            <img src="img/Makaron (1).png" alt="Makaron"/>
+            <h3>Makaron</h3>
+            <span><del>110 TL</del> &nbsp; 80 TL</span>
+            <button class="order-button" onclick="siparisAc('Makaron', 80)">Sipariş Ver</button>
+        </div>
+        <div class="menu-item">
+            <img src="img/capcake.png" alt="Cupcake"/>
+            <h3>Cupcake</h3>
+            <span><del>90 TL</del> &nbsp; 55 TL</span>
+            <button class="order-button" onclick="siparisAc('Cupcake', 55)">Sipariş Ver</button>
+        </div>
+        <div class="menu-item">
+            <img src="img/ekler.png" alt="Ekler"/>
+            <h3>Ekler</h3>
+            <span><del>110 TL</del> &nbsp; 80 TL</span>
+            <button class="order-button" onclick="siparisAc('Ekler', 80)">Sipariş Ver</button>
+        </div>
+        <div class="menu-item">
+            <img src="img/kruvasan.png" alt="Kruvasan"/>
+            <h3>Kruvasan</h3>
+            <span><del>74 TL</del> &nbsp; 45 TL</span>
+            <button class="order-button" onclick="siparisAc('Kruvasan', 45)">Sipariş Ver</button>
+        </div>
+    </div>
+</section>
+
+<section class="featured">
+    <h2>Popüler Yemekler</h2>
+    <div class="menu-items"> 
+        <div class="menu-item"><img src="img/trileçe.png"><h3>Trileçe</h3><span>120 TL</span><button class="order-button" onclick="siparisAc('Trileçe', 120)">Sipariş Ver</button><span class="tag">Popüler</span></div>
+        <div class="menu-item"><img src="img/cheesecake.png"><h3>Cheesecake</h3><span>110 TL</span><button class="order-button" onclick="siparisAc('Cheesecake', 110)">Sipariş Ver</button><span class="tag">Popüler</span></div>
+        <div class="menu-item"><img src="img/brownie.png"><h3>Brownie</h3><span>80 TL</span><button class="order-button" onclick="siparisAc('Brownie', 80)">Sipariş Ver</button><span class="tag">Popüler</span></div>
+        <div class="menu-item"><img src="img/çileklitart.png"><h3>Çilekli Tart</h3><span>90 TL</span><button class="order-button" onclick="siparisAc('Çilekli Tart', 90)">Sipariş Ver</button><span class="tag">Popüler</span></div>
+    </div>
+</section>
+
+<section id="tum-tatlilar" class="menu"> 
+    <h2>Tüm Tatlılar</h2>
+    <div class="menu-items">
+        <div class="menu-item"><img src="img/Makaron (1).png"><h3>Makaron</h3><span>80 TL</span><button class="order-button" onclick="siparisAc('Makaron', 80)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/capcake.png"><h3>Cupcake</h3><span>55 TL</span><button class="order-button" onclick="siparisAc('Cupcake', 55)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/ekler.png"><h3>Ekler</h3><span>80 TL</span><button class="order-button" onclick="siparisAc('Ekler', 80)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/kruvasan.png"><h3>Kruvasan</h3><span>45 TL</span><button class="order-button" onclick="siparisAc('Kruvasan', 45)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/tiramisu.png"><h3>Tiramisu</h3><span>100 TL</span><button class="order-button" onclick="siparisAc('Tiramisu', 100)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/trileçe.png"><h3>Trileçe</h3><span>120 TL</span><button class="order-button" onclick="siparisAc('Trileçe', 120)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/cheesecake.png"><h3>Cheesecake</h3><span>110 TL</span><button class="order-button" onclick="siparisAc('Cheesecake', 110)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/brownie.png"><h3>Brownie</h3><span>80 TL</span><button class="order-button" onclick="siparisAc('Brownie', 80)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/çileklitart.png"><h3>Çilekli Tart</h3><span>90 TL</span><button class="order-button" onclick="siparisAc('Çilekli Tart', 90)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/kıbrıstatlısı.png"><h3>Kıbrıs Tatlısı</h3><span>45 TL</span><button class="order-button" onclick="siparisAc('Kıbrıs Tatlısı', 45)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/güllaç.png"><h3>Güllaç</h3><span>40 TL</span><button class="order-button" onclick="siparisAc('Güllaç', 40)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/profiterol.png"><h3>Profiterol</h3><span>52 TL</span><button class="order-button" onclick="siparisAc('Profiterol', 52)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/churos.png"><h3>Churro</h3><span>85 TL</span><button class="order-button" onclick="siparisAc('Churro', 85)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/gelinbohcası.png"><h3>Gelin Çantası</h3><span>45 TL</span><button class="order-button" onclick="siparisAc('Gelin Çantası', 45)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/waffle.png"><h3>Waffle</h3><span>150 TL</span><button class="order-button" onclick="siparisAc('Waffle', 150)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/sütlaç.png"><h3>Fırın Sütlaç</h3><span>50 TL</span><button class="order-button" onclick="siparisAc('Fırın Sütlaç', 50)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/sufle.png"><h3>Sufle</h3><span>55 TL</span><button class="order-button" onclick="siparisAc('Sufle', 55)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/pavlova.png"><h3>Pavlova</h3><span>80 TL</span><button class="order-button" onclick="siparisAc('Pavlova', 80)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/sacherturtası.png"><h3>Sacher Turtası</h3><span>125 TL</span><button class="order-button" onclick="siparisAc('Sacher Turtası', 125)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/mochi.png"><h3>Mochi</h3><span>35 TL</span><button class="order-button" onclick="siparisAc('Mochi', 35)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/magnolya.png"><h3>Çilekli Magnolya</h3><span>145 TL</span><button class="order-button" onclick="siparisAc('Çilekli Magnolya', 145)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/linzertart.png"><h3>Linzer Tart</h3><span>100 TL</span><button class="order-button" onclick="siparisAc('Linzer Tart', 100)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/künefe.png"><h3>Künefe</h3><span>145 TL</span><button class="order-button" onclick="siparisAc('Künefe', 145)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/karpatka.png"><h3>Karpatka</h3><span>90 TL</span><button class="order-button" onclick="siparisAc('Karpatka', 90)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/japoncheesecake.png"><h3>Japon Cheesecake</h3><span>85 TL</span><button class="order-button" onclick="siparisAc('Japon Cheesecake', 85)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/donat.png"><h3>Donut</h3><span>65 TL</span><button class="order-button" onclick="siparisAc('Donut', 65)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/çikolatalı mousse.png"><h3>Mousse</h3><span>115 TL</span><button class="order-button" onclick="siparisAc('Mousse', 115)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/cinnamon roll.png"><h3>Cinnamon Roll</h3><span>70 TL</span><button class="order-button" onclick="siparisAc('Cinnamon Roll', 70)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/cannoli.png"><h3>Cannoli</h3><span>45 TL</span><button class="order-button" onclick="siparisAc('Cannoli', 45)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/brigadeiros.png"><h3>Brigadeiros</h3><span>80 TL</span><button class="order-button" onclick="siparisAc('Brigadeiros', 80)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/berliner.png"><h3>Berliner</h3><span>75 TL</span><button class="order-button" onclick="siparisAc('Berliner', 75)">Sipariş Ver</button></div>
+        <div class="menu-item"><img src="img/baklava.png"><h3>Baklava</h3><span>145 TL</span><button class="order-button" onclick="siparisAc('Baklava', 145)">Sipariş Ver</button></div>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>&copy; 2026 Lezzetli Tatlılar Web Sitesi</p>
+</footer>
+
+<div id="sutluKutusu" class="modal-ozel" style="display:none;" onclick="this.style.display='none'"><div class="modal-icerik"><img src="img/Sütlü.png" style="max-width:100%;"></div></div>
+<div id="serbetliKutusu" class="modal-ozel" style="display:none;" onclick="this.style.display='none'"><div class="modal-icerik"><img src="img/kekpasta (1).png" style="max-width:100%;"></div></div>
+<div id="kekpastakutusu" class="modal-ozel" style="display:none;" onclick="this.style.display='none'"><div class="modal-icerik"><img src="img/özeltürler (1).png" style="max-width:100%;"></div></div>
+<div id="hamurisiKutusu" class="modal-ozel" style="display:none;" onclick="this.style.display='none'"><div class="modal-icerik"><img src="img/hamurisi.png" style="max-width:100%;"></div></div>
+<div id="kremaKutusu" class="modal-ozel" style="display:none;" onclick="this.style.display='none'"><div class="modal-icerik"><img src="img/kremadolgu.png" style="max-width:100%;"></div></div>
+<div id="tartkurabiyeKutusu" class="modal-ozel" style="display:none;" onclick="this.style.display='none'"><div class="modal-icerik"><img src="img/tartkurabiye.png" style="max-width:100%;"></div></div>
+<div id="ozelKutusu" class="modal-ozel" style="display:none;" onclick="this.style.display='none'"><div class="modal-icerik"><img src="img/özeltürler.png" style="max-width:100%;"></div></div>
+
+<div id="hakkimizdaKutusu" class="modal-ozel" style="display:none;">
+    <div class="modal-icerik"><span onclick="kapatHakkimizda()" class="kapat-btn">&times;</span><h2>HAKKIMIZDA</h2><p>01/09/2005'ten beri yüzünüz hep gülsün diye...</p></div>
+</div>
+
+<div id="iletisimKutusu" class="modal-ozel" style="display:none;">
+    <div class="modal-icerik"><span onclick="kapatIletisim()" class="kapat-btn">&times;</span><h2>İLETİŞİM</h2><p><b>Telefon numaramız: </b> 0555 555 55 55</p><br><p><b>G-Mail: </b>mavera@gmail.com</p><br><p><b>Adresimiz: </b>Çilek mahallesi Yıldız sokak No:14 Silivri</p></div>
+</div>
+
+<div id="siparisModal" class="modal-ozel" style="display:none;">
+    <div class="modal-icerik">
+        <span onclick="kapatSiparisModal()" class="kapat-btn">&times;</span>
+        <h2 id="secilenTatliAd">Tatlı Adı</h2>
+        <p id="secilenTatliFiyat">0 TL</p>
+        <div class="adet-kontrol">
+            <button onclick="adetDegistir(-1)">-</button>
+            <span id="adetGosterge">1</span>
+            <button onclick="adetDegistir(1)">+</button>
+        </div>
+        <button class="tamamla-btn" onclick="sepeteEkle()">Sepete Ekle</button>
+    </div>
+</div>
+
+<div id="sepetSayfasi" class="modal-ozel" style="display:none;">
+    <div class="modal-icerik sepet-genis">
+        <span onclick="kapatSepet()" class="kapat-btn">&times;</span>
+        <h2>Sepetim</h2>
+        <div id="sepetListesi"></div>
+        <h3 id="toplamTutarText">Toplam: 0 TL</h3>
+        <div class="adres-formu">
+            <input type="text" id="musteriAd" placeholder="Ad Soyad">
+            <input type="text" id="musteriTel" placeholder="Telefon">
+            <textarea id="musteriAdres" placeholder="Adres"></textarea>
+            <button class="odeme-btn" onclick="kartEkraniAc()">Ödemeye Geç</button>
+        </div>
+    </div>
+</div>
+
+<div id="kartModal" class="modal-ozel" style="display:none;">
+    <div class="modal-icerik">
+        <span onclick="document.getElementById('kartModal').style.display='none'" class="kapat-btn">&times;</span>
+        <h2>Kart Bilgileri</h2>
+        <div class="adres-formu">
+            <input type="text" id="kartSahibi" placeholder="Kart Sahibi">
+            <input type="text" id="kartNo" placeholder="Kart Numarası (16 Hane)">
+            <input type="text" id="kartSKT" placeholder="AA/YY">
+            <input type="text" id="kartCVV" placeholder="CVV">
+            <button class="odeme-btn" onclick="siparisiVeritabaninaKaydet()">Siparişi Tamamla</button>
+        
+        </div>
+    </div>
+</div>
+<div id="onayModal" class="modal-ozel" style="display:none;">
+    <div class="modal-icerik">
+        <div style="font-size: 60px; color: #4CAF50; margin-bottom: 20px;">✔</div>
+        <h2>Siparişiniz Onaylandı!</h2>
+        <p style="margin: 20px 0;">Lezzetli tatlılarınız hazırlanmak üzere yola çıkıyor. Bizi tercih ettiğiniz için teşekkür ederiz!</p>
+        <div class="progress-container" style="width: 100%; background: #eee; border-radius: 10px; margin: 20px 0; height: 20px; position: relative; overflow: hidden;">
+    <div id="myBar" style="width: 0%; height: 100%; background: #4CAF50; transition: width 0.5s;"></div>
+</div>
+<p id="progressYazi" style="font-weight: bold; color: #703B3B;">Siparişiniz alındı...</p>
+        <button class="tamamla-btn" onclick="location.reload()">Ana Sayfaya Dön</button>
+    </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyCU_qGKc9Fq4IUGhxd5i55CUJBrk-UnXLo",
+        authDomain: "maveratatli.firebaseapp.com",
+        projectId: "maveratatli",
+        storageBucket: "maveratatli.firebasestorage.app",
+        messagingSenderId: "1024571345887",
+        appId: "1:1024571345887:web:3ddcb08319cd128239126a"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    let sepet = [];
+    let suankiUrun = {};
+    let adet = 1;
+
+    function acSutlu() { document.getElementById('sutluKutusu').style.display = 'flex'; }
+    function acSerbetli() { document.getElementById('serbetliKutusu').style.display = 'flex'; }
+    function acKekPasta() { document.getElementById('kekpastakutusu').style.display = 'flex'; }
+    function acHamurIsi() { document.getElementById('hamurisiKutusu').style.display = 'flex'; }
+    function acKremaliDolgulu() { document.getElementById('kremaKutusu').style.display = 'flex'; }
+    function acTartKurabiye() { document.getElementById('tartkurabiyeKutusu').style.display = 'flex'; }
+    function acOzelTurler() { document.getElementById('ozelKutusu').style.display = 'flex'; }
+    function acHakkimizda() { document.getElementById('hakkimizdaKutusu').style.display = 'flex'; }
+    function kapatHakkimizda() { document.getElementById('hakkimizdaKutusu').style.display = 'none'; }
+    function acIletisim() { document.getElementById('iletisimKutusu').style.display = 'flex'; }
+    function kapatIletisim() { document.getElementById('iletisimKutusu').style.display = 'none'; }
+
+    function tatliAra() {
+        let input = document.getElementById('aramaGirdisi').value.toLowerCase();
+        let items = document.getElementsByClassName('menu-item');
+        for (let i = 0; i < items.length; i++) {
+            let name = items[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
+            items[i].style.display = name.includes(input) ? "" : "none";
+        }
+    }
+
+    function kirazYagdir() {
+        for (let i = 0; i < 30; i++) {
+            setTimeout(() => {
+                const k = document.createElement('div');
+                k.className = 'kiraz'; k.innerText = '🍒';
+                k.style.left = Math.random() * 100 + 'vw';
+                k.style.animation = `dusme ${Math.random()*2+2}s linear forwards`;
+                document.body.appendChild(k);
+                setTimeout(() => k.remove(), 4000);
+            }, i * 100);
+        }
+    }
+
+    function siparisAc(ad, fiyat) {
+        suankiUrun = { ad, fiyat };
+        adet = 1;
+        document.getElementById('secilenTatliAd').innerText = ad;
+        document.getElementById('secilenTatliFiyat').innerText = fiyat + " TL";
+        document.getElementById('adetGosterge').innerText = adet;
+        document.getElementById('siparisModal').style.display = 'flex';
+    }
+
+    function kapatSiparisModal() { document.getElementById('siparisModal').style.display = 'none'; }
+    function adetDegistir(d) { adet = Math.max(1, adet + d); document.getElementById('adetGosterge').innerText = adet; }
+
+    function sepeteEkle() {
+        sepet.push({ ...suankiUrun, adet, toplam: suankiUrun.fiyat * adet });
+        kapatSiparisModal();
+    // Sepet sayısını güncelle
+    document.getElementById('sepetAdetRozet').innerText = sepet.length;
+}
+    function sepetiGoster() {
+    let l = document.getElementById('sepetListesi'), 
+        t = document.getElementById('toplamTutarText'), 
+        h = "", 
+        g = 0;
+
+    if (sepet.length === 0) {
+        l.innerHTML = "<p>Sepetiniz şu an boş. 😔</p>";
+        t.innerText = "Toplam: 0 TL";
+        document.getElementById('sepetAdetRozet').innerText = "0"; // Boşsa rozeti de sıfırla
+    } else {
+        sepet.forEach((i, index) => { 
+            h += `<div class="sepet-item" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border-bottom:1px solid #eee; padding:5px;">
+                    <span>${i.ad} (x${i.adet})</span>
+                    <span>${i.toplam} TL 
+                        <button onclick="sepettenSil(${index})" style="background:none; border:none; color:red; cursor:pointer; font-weight:bold; margin-left:10px;">❌</button>
+                    </span>
+                  </div>`; 
+            g += i.toplam; 
+        });
+        l.innerHTML = h; 
+        t.innerText = "Toplam: " + g + " TL";
+    }
+    document.getElementById('sepetSayfasi').style.display = 'flex';
+}
+function sepettenSil(index) {
+    // Ürünü sepet dizisinden çıkartıyoruz
+    sepet.splice(index, 1);
+    
+    // Sağ üstteki rozet sayısını güncelliyoruz
+    document.getElementById('sepetAdetRozet').innerText = sepet.length;
+    
+    // Sepet listesini yeniden ekrana çiziyoruz (güncel haliyle)
+    sepetiGoster();
+}
+
+    function kapatSepet() { document.getElementById('sepetSayfasi').style.display = 'none'; }
+
+    function kartEkraniAc() {
+        if(!document.getElementById('musteriAd').value || !document.getElementById('musteriAdres').value) {
+            alert("Lütfen teslimat bilgilerini girin!"); return;
+        }
+        document.getElementById('sepetSayfasi').style.display = 'none';
+        document.getElementById('kartModal').style.display = 'flex';
+    }
+
+    function siparisiVeritabaninaKaydet() {
+    // 1. Kart kontrolü
+    const kartNo = document.getElementById('kartNo').value;
+    if (kartNo.length < 16) {
+        alert("Kart numarası 16 haneli olmalıdır!");
+        return;
+    }
+
+    // 2. Firebase'e verileri gönderiyoruz
+    db.collection("siparisler").add({
+        musteri: document.getElementById('musteriAd').value,
+        adres: document.getElementById('musteriAdres').value,
+        urunler: sepet,
+        tarih: new Date().toLocaleString('tr-TR'),
+        durum: "Hazırlanıyor"
+    })
+    .then(() => {
+        // BAŞARILI OLDUĞUNDA BURASI ÇALIŞIR
+        document.getElementById('kartModal').style.display = 'none';
+        document.getElementById('onayModal').style.display = 'flex';
+        
+        // Sepeti sıfırla
+        sepet = [];
+        document.getElementById('sepetAdetRozet').innerText = "0";
+
+        // ANİMASYON BAŞLIYOR
+        let width = 0;
+        let bar = document.getElementById("myBar");
+        let yazi = document.getElementById("progressYazi");
+        
+        let interval = setInterval(function() {
+            if (width >= 100) {
+                clearInterval(interval);
+                yazi.innerText = "Tatlılarınız Kapıda! Afiyet olsun 🍒";
+            } else {
+                width += 1;
+                bar.style.width = width + "%";
+                if(width == 30) yazi.innerText = "Şu an hazırlanıyor... 👨‍🍳";
+                if(width == 60) yazi.innerText = "Kuryemiz yola çıktı! 🛵";
+                if(width == 90) yazi.innerText = "Adresinize çok yakın... 📍";
+            }
+        }, 100); 
+    })
+    .catch((error) => {
+        alert("Hata: " + error.message);
+    });
+}
+
+</script>
+</body>
+</html>
